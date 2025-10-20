@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hafizh Salman | Portfolio & CV</title>
+  <style>
+    *{box-sizing:border-box;scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background-color:#0a0a0a;
+      color:#f1f1f1;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    nav{
+      position:fixed;top:0;left:0;width:100%;
+      background:rgba(15,15,15,0.95);
+      padding:15px 0;text-align:center;
+      backdrop-filter:blur(10px);
+      box-shadow:0 0 20px rgba(0,188,212,0.3);
+      z-index:999;
+    }
+    nav a{
+      color:#f1f1f1;text-decoration:none;
+      margin:0 15px;font-weight:500;transition:.3s;
+    }
+    nav a:hover{color:#00bcd4;}
+
+    /* HERO */
+    .hero{
+      display:flex;flex-wrap:wrap;
+      align-items:center;justify-content:center;
+      min-height:100vh;
+      background:radial-gradient(circle at center,#0e0e0e 0%,#000 100%);
+      padding:0 30px;gap:50px;
+    }
+    .hero-text{flex:1 1 400px;animation:fadeIn 1.2s ease;}
+    .hero-text h1{
+      font-size:3.2em;color:#00bcd4;margin:0;
+      animation:glowText 2s ease-in-out infinite alternate;
+    }
+    .hero-text h2{
+      color:#ccc;font-weight:400;min-height:30px;
+      font-size:1.2em;margin-top:10px;
+    }
+    .hero-text button{
+      margin-top:25px;padding:12px 28px;
+      background:#00bcd4;color:#fff;border:none;
+      border-radius:25px;cursor:pointer;
+      transition:.3s;font-size:1em;
+    }
+    .hero-text button:hover{
+      background:#03e9f4;box-shadow:0 0 25px #03e9f4;transform:scale(1.05);
+    }
+    .hero-img{
+      flex:1 1 300px;display:flex;justify-content:center;align-items:center;
+      animation:fadeInRight 1.5s ease;
+    }
+    .hero-img img{
+      width:280px;height:280px;border-radius:50%;
+      object-fit:cover;border:4px solid #00bcd4;
+      box-shadow:0 0 30px rgba(0,188,212,.4);transition:.4s;
+    }
+    .hero-img img:hover{transform:scale(1.05);box-shadow:0 0 50px rgba(0,188,212,.7);}
+
+    /* SECTIONS */
+    section{
+      max-width:1000px;margin:100px auto;
+      padding:40px 25px;background:#141414;
+      border-radius:15px;
+      box-shadow:0 0 25px rgba(0,188,212,0.1);
+      animation:fadeUp 1s ease forwards;
+    }
+    .section-title{
+      font-size:1.6em;color:#00bcd4;
+      border-left:5px solid #00bcd4;
+      padding-left:10px;margin-bottom:15px;
+    }
+
+    /* ABOUT */
+    .about p{line-height:1.8;color:#ddd;animation:fadeIn 1s ease;}
+
+    /* SKILLS */
+    .skills{display:flex;flex-wrap:wrap;gap:15px;}
+    .skill{
+      background:#1c1c1c;border:1px solid #00bcd4;
+      padding:10px 20px;border-radius:25px;color:#00bcd4;transition:.3s;
+    }
+    .skill:hover{
+      background:#00bcd4;color:#000;transform:translateY(-5px);
+      box-shadow:0 0 20px #00bcd4;
+    }
+
+    /* EXPERIENCE & EDUCATION */
+    ul{line-height:1.8;color:#ccc;}
+
+    /* PORTFOLIO */
+    .portfolio{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+    .card{
+      background:#1d1d1d;border-radius:10px;
+      overflow:hidden;transition:.4s;
+    }
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(0,188,212,0.4);
+    }
+    .card img{
+      width:100%;height:170px;object-fit:cover;
+    }
+    .card h3{color:#00bcd4;margin:10px 15px 5px;}
+    .card p{margin:0 15px 15px;color:#ccc;font-size:.95em;}
+
+    /* ANIMATIONS */
+    @keyframes fadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeInRight{from{opacity:0;transform:translateX(60px);}to{opacity:1;transform:translateX(0);}}
+    @keyframes glowText{from{text-shadow:0 0 10px #00bcd4,0 0 20px #00bcd4;}to{text-shadow:0 0 20px #03e9f4,0 0 30px #03e9f4;}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .hero{flex-direction:column-reverse;text-align:center;}
+      .hero-img img{width:220px;height:220px;}
+      .hero-text h1{font-size:2.5em;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#about">Tentang</a>
+    <a href="#skills">Skill</a>
+    <a href="#education">Pendidikan</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#portfolio">Portofolio</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Hafizh Salman</h1>
+      <h2 id="typing"></h2>
+      <button onclick="window.location.href='mailto:endanghafizh2429@gmail.com'">Hubungi Saya</button>
+    </div>
+    <div class="hero-img">
+      <img src="hafizh.jpg" alt="Foto Hafizh Salman">
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="section-title">Tentang Saya</div>
+    <p>
+      Halo! Saya <b>Hafizh Salman</b> — mahasiswa <b>Sistem Informasi</b> Universitas Gunadarma yang memiliki ketertarikan pada dunia teknologi, analisis data, dan pelayanan publik. 
+      Saya dikenal sebagai pribadi <b>aktif, komunikatif, dan cekatan</b> dengan kemampuan adaptasi tinggi terhadap lingkungan kerja baru.
+    </p>
+    <p>
+      Pengalaman saya sebagai <b>Waiter di Maji Cafe & Resto</b> membentuk sikap profesional, tangguh, dan disiplin.
+      Dari situ saya belajar pentingnya <b>kerja tim, ketelitian, dan komunikasi efektif</b> untuk memberikan pelayanan terbaik kepada pelanggan.
+    </p>
+    <p>
+      Saat ini, saya terus mengembangkan kemampuan di bidang teknologi informasi — terutama dalam pengolahan data menggunakan <b>Microsoft Excel</b>, serta pembuatan laporan dan presentasi profesional menggunakan <b>Word</b> dan <b>PowerPoint</b>.
+    </p>
+    <p>
+      Tujuan saya adalah menjadi individu yang tidak hanya mahir dalam keterampilan teknis, tetapi juga mampu membangun hubungan kerja yang baik dan berkontribusi positif dalam setiap tim yang saya ikuti.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-title">Skill</div>
+    <div class="skills">
+      <div class="skill">Microsoft Excel (Analisis, Formula, Grafik)</div>
+      <div class="skill">Microsoft Word & PowerPoint</div>
+      <div class="skill">Data Organization</div>
+      <div class="skill">Komunikasi Efektif</div>
+      <div class="skill">Pelayanan Pelanggan</div>
+      <div class="skill">Kerja Tim & Kolaborasi</div>
+      <div class="skill">Manajemen Waktu</div>
+      <div class="skill">Disiplin & Adaptif</div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-title">Pendidikan</div>
+    <ul>
+      <li><b>Universitas Gunadarma</b> — S1 Sistem Informasi (2023–Sekarang)</li>
+      <li><b>SMK Mekanik Cibinong</b> — 2020–2023</li>
+      <li><b>SMP Islam Assalamah</b> — 2017–2020</li>
+      <li><b>MI Hayatul Islamiah</b> — 2011–2017</li>
+    </ul>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-title">Pengalaman Kerja</div>
+    <p><strong>Maji Cafe & Resto</strong> — Waiter (Paruh Waktu)<br><em>Juni 2022 – Juli 2022</em></p>
+    <ul>
+      <li>Melayani pelanggan dengan ramah dan profesional.</li>
+      <li>Mengantarkan makanan/minuman serta memastikan kebersihan area.</li>
+      <li>Bekerja sama dengan tim dapur dan kasir untuk efisiensi pelayanan.</li>
+    </ul>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-title">Portofolio</div>
+    <div class="portfolio">
+      <div class="card">
+        <img src="https://via.placeholder.com/300x170" alt="Project 1">
+        <h3>Desain Menu Digital</h3>
+        <p>Mengembangkan desain menu interaktif menggunakan Canva dan PowerPoint untuk meningkatkan pengalaman pelanggan di kafe.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x170" alt="Project 2">
+        <h3>Data Penjualan Harian</h3>
+        <p>Membuat dan menganalisis laporan penjualan harian menggunakan Excel, lengkap dengan grafik otomatis dan perhitungan omzet.</p>
+      </div>
+      <div class="card">
+        <img src="https://via.placeholder.com/300x170" alt="Project 3">
+        <h3>Presentasi Interaktif</h3>
+        <p>Menyusun slide presentasi profesional untuk proyek kuliah, menampilkan data dan visual menarik dengan animasi halus.</p>
+      </div>
+  </section>
+
+  <!-- TYPING ANIMATION -->
+  <script>
+    const text=[
+      "Mahasiswa Sistem Informasi",
+      "Waiter Berpengalaman",
+      "Aktif, Disiplin, & Siap Belajar Hal Baru"
+    ];
+    let index=0,charIndex=0;
+    const speed=100;
+    const typingElement=document.getElementById("typing");
+
+    function type(){
+      if(charIndex<text[index].length){
+        typingElement.textContent+=text[index].charAt(charIndex);
+        charIndex++;setTimeout(type,speed);
+      }else{setTimeout(erase,1500);}
+    }
+    function erase(){
+      if(charIndex>0){
+        typingElement.textContent=text[index].substring(0,charIndex-1);
+        charIndex--;setTimeout(erase,50);
+      }else{
+        index=(index+1)%text.length;
+        setTimeout(type,300);
+      }
+    }
+    document.addEventListener("DOMContentLoaded",()=>setTimeout(type,500));
+  </script>
+</body>
+</html>
